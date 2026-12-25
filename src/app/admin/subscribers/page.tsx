@@ -931,10 +931,10 @@ export default function AdminSubscribersPage() {
               {/* Email Content Container */}
               <div className="p-5 space-y-4 bg-stone-50/50">
                 {/* Brand Header */}
-                <div className="bg-[#052e05] p-4 rounded-xl text-center text-white">
-                  <p className="font-serif font-bold text-base tracking-wide">🌿 Dr Beppy&apos;s</p>
+                <div className="bg-[#0F2942] p-4 rounded-xl text-center text-white">
+                  <p className="font-serif font-bold text-base tracking-wide">🎁 Buddy Craftwork</p>
                   <p className="text-[9px] uppercase tracking-widest text-[#38BDF8] font-semibold mt-0.5">
-                    Pure • Natural • Healthy
+                    Handmade • Thoughtful • Memorable
                   </p>
                 </div>
 
@@ -949,11 +949,11 @@ export default function AdminSubscribersPage() {
 
                   {/* Coupon Card in Preview */}
                   {campaignType === "coupon" && couponCode && (
-                    <div className="bg-gradient-to-r from-[#052e05] to-[#0284C7] p-3.5 rounded-xl text-center text-white">
+                    <div className="bg-gradient-to-r from-[#0F2942] to-[#0284C7] p-3.5 rounded-xl text-center text-white">
                       <span className="text-[9px] font-bold text-[#38BDF8] uppercase tracking-wider">
                         EXCLUSIVE COUPON
                       </span>
-                      <div className="my-1.5 py-1 px-3 bg-white text-[#052e05] font-mono font-black text-sm rounded-lg inline-block border-2 border-dashed border-[#38BDF8]">
+                      <div className="my-1.5 py-1 px-3 bg-white text-[#0F2942] font-mono font-black text-sm rounded-lg inline-block border-2 border-dashed border-[#38BDF8]">
                         {couponCode}
                       </div>
                       <p className="text-[11px] text-stone-200">{discountValue}</p>
@@ -962,11 +962,11 @@ export default function AdminSubscribersPage() {
 
                   {/* New Product in Preview */}
                   {campaignType === "new_product" && productName && (
-                    <div className="bg-[#f1f8ee] border border-[#c7dfc5] p-3 rounded-xl text-center">
+                    <div className="bg-[#E0F2FE] border border-[#CFE7FA] p-3 rounded-xl text-center">
                       <span className="text-[9px] font-bold bg-[#0284C7] text-white px-2 py-0.5 rounded-full uppercase">
                         NEW ARRIVAL
                       </span>
-                      <p className="font-serif font-bold text-sm text-[#052e05] mt-1.5">{productName}</p>
+                      <p className="font-serif font-bold text-sm text-[#0F2942] mt-1.5">{productName}</p>
                       <span className="text-[11px] text-[#0284C7] font-semibold underline block mt-1">
                         View Product &rarr;
                       </span>
@@ -983,7 +983,7 @@ export default function AdminSubscribersPage() {
 
                 {/* Email Footer Note */}
                 <div className="text-center text-[10px] text-[#736C66] leading-relaxed pt-1">
-                  <p>© {new Date().getFullYear()} Dr Beppy&apos;s.</p>
+                  <p>© {new Date().getFullYear()} Buddy Craftwork.</p>
                   <p>You received this because you subscribed on our website.</p>
                 </div>
               </div>

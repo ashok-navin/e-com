@@ -129,7 +129,7 @@ export function CombosSection() {
               Combos
             </h2>
             <p className="text-stone-600 text-xs sm:text-sm md:text-base leading-relaxed">
-              Product bundles from Dr Beppy&apos;s.
+              Product bundles from Buddy Craftwork.
             </p>
           </div>
 

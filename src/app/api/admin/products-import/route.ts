@@ -14,7 +14,7 @@ export async function GET() {
   return new NextResponse(importTemplateCsv(), {
     headers: {
       "Content-Type": "text/csv; charset=utf-8",
-      "Content-Disposition": 'attachment; filename="drbeppys-product-import-template.csv"',
+      "Content-Disposition": 'attachment; filename="buddy-craftwork-product-import-template.csv"',
       "Cache-Control": "no-store",
     },
   });
