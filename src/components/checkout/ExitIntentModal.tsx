@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { X, ShoppingBag, Check } from "lucide-react";
 import { useT, useTM } from "@/lib/i18n/client";
 
@@ -52,7 +53,7 @@ export function ExitIntentModal({ open, onStay, onExit }: ExitIntentModalProps) 
     };
   }, [open, onStay]);
 
-  if (!open) return null;
+  if (!open || typeof document === "undefined") return null;
 
   const toggle = (reason: string) =>
     setSelected((prev) =>
@@ -61,9 +62,9 @@ export function ExitIntentModal({ open, onStay, onExit }: ExitIntentModalProps) 
 
   const hasAnswer = selected.length > 0 || other.trim().length > 0;
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center bg-black/55 backdrop-blur-[2px]"
+      className="fixed inset-0 z-[9999] flex items-end sm:items-center justify-center bg-black/55 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="exit-modal-title"
@@ -90,11 +91,11 @@ export function ExitIntentModal({ open, onStay, onExit }: ExitIntentModalProps) 
               <h2 id="exit-modal-title" className="font-serif text-xl font-bold text-[#0F2942]">
                 {t("exit.sure")}
               </h2>
-              <p className="text-xs text-[#3d6b3a] mt-1">
+              <p className="text-xs text-[#4A647D] mt-1">
                 {t("exit.saved")}
               </p>
             </div>
-            <div className="p-5 space-y-3">
+            <div className="p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] space-y-3">
               <button
                 type="button"
                 onClick={() => setStep(2)}
@@ -118,11 +119,11 @@ export function ExitIntentModal({ open, onStay, onExit }: ExitIntentModalProps) 
               <h2 id="exit-modal-title" className="font-serif text-xl font-bold text-[#0F2942]">
                 {t("exit.sorry")}
               </h2>
-              <p className="text-xs text-[#3d6b3a] mt-1">
+              <p className="text-xs text-[#4A647D] mt-1">
                 {t("exit.help")}
               </p>
             </div>
-            <div className="p-5 space-y-2.5 overflow-y-auto">
+            <div className="p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] space-y-2.5 overflow-y-auto">
               {REASONS.map((reason) => {
                 const checked = selected.includes(reason);
                 return (
@@ -171,6 +172,7 @@ export function ExitIntentModal({ open, onStay, onExit }: ExitIntentModalProps) 
           </>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
