@@ -1,0 +1,6 @@
+[
+  { "id": "bcat-1", "slug": "bouquets-care", "name": "Bouquets & Floral Care", "sortOrder": 1 },
+  { "id": "bcat-2", "slug": "handmade-gifts", "name": "Handmade Gifts", "sortOrder": 2 },
+  { "id": "bcat-3", "slug": "proposal-ideas", "name": "Proposal & Card Ideas", "sortOrder": 3 },
+  { "id": "bcat-4", "slug": "craft-journal", "name": "Buddy Craft Journal", "sortOrder": 4 }
+]

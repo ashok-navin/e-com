@@ -1,0 +1,54 @@
+{
+  "sectionHeading": "Shop by Your Gifting Occasion",
+  "sectionSubtitle": "Handcrafted bouquets, magic boxes, keychains, homemade toys, cards, and chocolate hampers for every celebration.",
+  "items": [
+    {
+      "id": "need_1",
+      "title": "Homemade Bouquets",
+      "subtitle": "Everlasting satin & ribbon blooms",
+      "image": "/images/buddy/prod-bouquet.png",
+      "iconName": "sparkles",
+      "href": "/category/bouquets"
+    },
+    {
+      "id": "need_2",
+      "title": "Signature Magic Boxes",
+      "subtitle": "3-layer surprise keepsake boxes",
+      "image": "/images/buddy/prod-magic-box.png",
+      "iconName": "gift",
+      "href": "/category/magic-boxes"
+    },
+    {
+      "id": "need_3",
+      "title": "Custom Keychains",
+      "subtitle": "Resin, clay & charm keychains",
+      "image": "/images/buddy/prod-keychains.png",
+      "iconName": "heart",
+      "href": "/category/keychains"
+    },
+    {
+      "id": "need_4",
+      "title": "Homemade Toys",
+      "subtitle": "Soft crochet & plush buddies",
+      "image": "/images/buddy/prod-toys.png",
+      "iconName": "home",
+      "href": "/category/homemade-toys"
+    },
+    {
+      "id": "need_5",
+      "title": "Proposal & Greeting Cards",
+      "subtitle": "Pop-up cards & wax-sealed notes",
+      "image": "/images/buddy/prod-cards.png",
+      "iconName": "sparkles",
+      "href": "/category/proposal-greeting-cards"
+    },
+    {
+      "id": "need_6",
+      "title": "Chocolate Gift Hampers",
+      "subtitle": "Sweet curated celebration boxes",
+      "image": "/images/buddy/prod-chocolate-gift.png",
+      "iconName": "gift",
+      "href": "/category/gift-items-chocolates"
+    }
+  ]
+}

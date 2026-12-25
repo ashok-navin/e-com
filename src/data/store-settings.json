@@ -1,0 +1,13 @@
+{
+  "storeName": "Buddy Craftwork",
+  "storeEmail": "",
+  "storePhone": "",
+  "storeAddress": "",
+  "shopTimings": "",
+  "smtpHost": "smtp.gmail.com",
+  "smtpPort": 465,
+  "smtpUser": "",
+  "smtpPass": "",
+  "senderName": "Buddy Craftwork",
+  "hideEmptyCategories": true
+}

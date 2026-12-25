@@ -1,0 +1,16 @@
+{
+  "home_hero_desktop": "/images/buddy/hero-desktop.png",
+  "home_hero_mobile_1": "/images/buddy/prod-bouquet.png",
+  "home_hero_mobile_2": "/images/buddy/prod-magic-box.png",
+  "home_hero_mobile_3": "/images/buddy/prod-keychains.png",
+  "home_brand_promise": "/images/buddy/prod-cards.png",
+  "home_lifestyle_family": "/images/buddy/prod-chocolate-gift.png",
+  "home_community_bg": "/images/buddy/hero-desktop.png",
+  "story_hero_slide_1": "/images/buddy/hero-desktop.png",
+  "story_promise_banner": "/images/buddy/prod-cards.png",
+  "shop_hero_slide_1": "/images/buddy/hero-desktop.png",
+  "category_header_banner": "/images/buddy/prod-bouquet.png",
+  "contact_hero_slide_1": "/images/buddy/prod-cards.png",
+  "login_card_image": "/images/buddy/prod-magic-box.png",
+  "login_bg_banner": "/images/buddy/hero-desktop.png"
+}

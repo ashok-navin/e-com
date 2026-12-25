@@ -1,0 +1,23 @@
+{
+  "enabled": true,
+  "productId": "bc-prod-1",
+  "badge": "SIGNATURE CRAFTWORK",
+  "title": "Signature Exploding Magic Box",
+  "description": "Our signature handcrafted 3-layer surprise box that unfolds with photo memories, heartfelt notes, and a center chamber for chocolates or keepsakes.",
+  "image": "/images/buddy/prod-magic-box.png",
+  "rating": 0,
+  "reviewCount": 0,
+  "features": [
+    { "title": "3-Layer Surprise", "icon": "sparkles" },
+    { "title": "Custom Photos & Notes", "icon": "leaf" },
+    { "title": "Gift-Safe Packaging", "icon": "drop" }
+  ],
+  "variants": [
+    { "size": "3-Layer Deluxe", "price": 1299, "isPopular": true },
+    { "size": "4-Layer Grand", "price": 1699, "isPopular": false }
+  ],
+  "trustBadges": {
+    "securePackagingText": "Gift-Safe Packaging",
+    "freshDeliveryText": "Pan-India Dispatch"
+  }
+}

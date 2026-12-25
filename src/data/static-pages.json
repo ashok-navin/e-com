@@ -1,0 +1,56 @@
+[
+  {
+    "id": "page-faq",
+    "slug": "faq",
+    "title": "Frequently Asked Questions",
+    "content": "Find quick answers about our handmade bouquets, magic boxes, keychains, toys, cards, and custom gift orders.",
+    "faqs": [
+      {
+        "question": "Can I customise my Magic Box or Proposal Card?",
+        "answer": "Yes! You can add your gift message at checkout or reach out to us via Contact Us for custom themes, colours, and photo slots."
+      },
+      {
+        "question": "Do your homemade satin bouquets last?",
+        "answer": "Yes — our satin ribbon and crochet bouquets are everlasting keepsakes that never wilt."
+      },
+      {
+        "question": "Do you accept bulk orders for return gifts or events?",
+        "answer": "Yes, please visit our Bulk & Gifting page to share your event date, item preference, and estimated quantity."
+      },
+      {
+        "question": "How do I track my order?",
+        "answer": "Sign in to My Account to view your order history and live status, or contact us anytime."
+      }
+    ],
+    "metaTitle": "FAQ | Buddy Craftwork",
+    "metaDescription": "Frequently asked questions about Buddy Craftwork handmade gifts, bouquets, and magic boxes.",
+    "updatedAt": "2026-12-25T09:00:00.000Z"
+  },
+  {
+    "id": "page-terms",
+    "slug": "terms",
+    "title": "Terms & Conditions",
+    "content": "1. Use of Website: By accessing Buddy Craftwork, you agree to provide accurate contact and delivery information when placing orders.\n2. Handmade Craftsmanship: Each bouquet, toy, card, and magic box is crafted by hand, so slight artisanal variations make every piece unique.\n3. Orders & Payment: Payments are processed securely through authorized payment partners.",
+    "metaTitle": "Terms & Conditions | Buddy Craftwork",
+    "metaDescription": "Terms and conditions for using Buddy Craftwork online storefront.",
+    "updatedAt": "2026-12-25T09:00:00.000Z"
+  },
+  {
+    "id": "page-privacy",
+    "slug": "privacy",
+    "title": "Privacy Policy",
+    "content": "1. Information We Collect: We collect only the contact, shipping, and order details necessary to craft and deliver your purchases.\n2. Payment Security: Payment details are handled directly by our payment gateway partner; we never store raw card details.",
+    "metaTitle": "Privacy Policy | Buddy Craftwork",
+    "metaDescription": "Privacy policy for Buddy Craftwork customers and visitors.",
+    "updatedAt": "2026-12-25T09:00:00.000Z"
+  },
+  {
+    "id": "page-shipping",
+    "slug": "shipping",
+    "title": "Shipping & Returns Policy",
+    "content": "• Shipping Rates: Calculated at checkout based on active store shipping tiers.\n• Gift-Safe Packaging: Every bouquet, magic box, and chocolate hamper is cushioned and packed carefully.\n• Dispatch & Delivery: Orders are crafted and dispatched promptly via our logistics partners.",
+    "metaTitle": "Shipping & Returns | Buddy Craftwork",
+    "metaDescription": "Shipping, delivery, and returns policy information for Buddy Craftwork.",
+    "updatedAt": "2026-12-25T09:00:00.000Z"
+  }
+]

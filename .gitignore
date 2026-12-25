@@ -1,0 +1,86 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Next.js build
+.next/
+out/
+build/
+dist/
+
+# Testing
+coverage/
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE / Editor
+.vscode/
+.idea/
+.claude/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Vercel
+.vercel/
+
+# Misc
+*.log
+*.zip
+
+# Local secrets / runtime data
+src/data/session-secret.txt
+src/data/pending-checkouts.json
+src/data/password-resets.json
+src/data/checkout-feedback.json
+
+# Runtime data with secrets or personal data (never commit; created at runtime)
+src/data/admin-credentials.json
+src/data/custom-customers.json
+src/data/custom-orders.json
+src/data/subscribers.json
+src/data/custom-messages.json
+src/data/notifications-data.json
+src/data/email-campaigns.json
+src/data/ai-image-jobs.json
+src/data/ai-studio-settings.json
+
+# Local tooling output
+tsconfig.tsbuildinfo
+drbeepys-deploy.zip
+.playwright-mcp/
+playwright-report/
+test-results/
+
+.vercel
+.env*
+!.env.example
+
+# Banner images uploaded through Admin > Home Hero Slides (runtime data)
+public/uploads/hero/
+# TLS CA certificates (local/provider certs)
+certs/
+*.crt
+*.pem
