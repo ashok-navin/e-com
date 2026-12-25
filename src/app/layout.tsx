@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Caveat, Michroma, Noto_Sans_Tamil } from "next/font/google";
+import { Plus_Jakarta_Sans, Caveat, Michroma } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
 import { CartDrawer } from "@/components/shop/CartDrawer";
@@ -26,17 +26,8 @@ export const viewport: Viewport = {
   maximumScale: 5,
 };
 
-// Heading + body fonts. The CSS variable names (--font-playfair / --font-inter) are kept so Tailwind's
-// font-serif / font-sans and every existing class keep working; only the typefaces behind them changed.
-const playfair = Plus_Jakarta_Sans({
-  weight: ["500", "600", "700", "800"],
-  subsets: ["latin"],
-  variable: "--font-playfair",
-  display: "swap",
-});
-
+// Primary geometric sans-serif font (variable font; --font-playfair aliases to --font-inter on <html>).
 const inter = Plus_Jakarta_Sans({
-  weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",
@@ -46,16 +37,6 @@ const caveat = Caveat({
   subsets: ["latin"],
   variable: "--font-caveat",
   display: "swap",
-});
-
-// Accent face for small labels and badges only (echoes the wide geometric logo). Never for body text.
-// Tamil text (assistant replies, Tamil product copy). The browser downloads it only when Tamil characters appear.
-const notoTamil = Noto_Sans_Tamil({
-  weight: ["400", "500", "600"],
-  subsets: ["tamil"],
-  variable: "--font-tamil",
-  display: "swap",
-  preload: false,
 });
 
 const michroma = Michroma({
@@ -149,7 +130,11 @@ export default async function RootLayout({
   };
 
   return (
-    <html lang={locale} className={`${playfair.variable} ${inter.variable} ${caveat.variable} ${michroma.variable} ${notoTamil.variable}`}>
+    <html
+      lang={locale}
+      className={`${inter.variable} ${caveat.variable} ${michroma.variable}`}
+      style={{ "--font-playfair": "var(--font-inter)" } as React.CSSProperties}
+    >
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
         <script
