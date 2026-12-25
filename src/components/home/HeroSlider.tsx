@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { getImageProps } from "next/image";
-import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { artworkAspect, isArtworkSlide, type HeroSlide } from "@/lib/hero-slide-rules";
 import { useT } from "@/lib/i18n/client";
 
@@ -279,14 +279,6 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
                   </button>
                 ))}
               </div>
-              <button
-                type="button"
-                onClick={() => setPlaying((p) => !p)}
-                aria-label={playing ? t("home.slidePause") : t("home.slidePlay")}
-                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full text-white flex items-center justify-center hover:bg-white/15 transition-colors"
-              >
-                {playing ? <Pause className="w-3.5 h-3.5" aria-hidden="true" /> : <Play className="w-3.5 h-3.5" aria-hidden="true" />}
-              </button>
             </div>
           </div>
           {[
@@ -337,14 +329,6 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
               ))}
             </div>
             <div className="ml-auto flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setPlaying((p) => !p)}
-                aria-label={playing ? t("home.slidePause") : t("home.slidePlay")}
-                className="w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-colors"
-              >
-                {playing ? <Pause className="w-4 h-4" aria-hidden="true" /> : <Play className="w-4 h-4" aria-hidden="true" />}
-              </button>
               <button
                 type="button"
                 onClick={() => go(current - 1)}

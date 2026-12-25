@@ -294,8 +294,79 @@ export default function AdminCustomersPage() {
             )}
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+          <>
+            {/* Mobile Card View */}
+            <div className="md:hidden divide-y divide-stone-100">
+              {paginatedCustomers.map((c) => (
+                <div key={c.id} className="p-4 space-y-3">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="w-10 h-10 rounded-full bg-[#E0F2FE] text-[#0284C7] flex items-center justify-center font-bold text-sm shrink-0 border border-[#0284C7]/20">
+                        {c.name ? c.name[0].toUpperCase() : "U"}
+                      </div>
+                      <div className="min-w-0">
+                        <p className="font-bold text-sm text-[#0F2942] truncate">{c.name}</p>
+                        <p className="text-xs text-stone-600 truncate">{c.email}</p>
+                        {c.phone && <p className="text-xs text-[#736C66]">{c.phone}</p>}
+                      </div>
+                    </div>
+                    <select
+                      value={c.status}
+                      aria-label={`Status for ${c.name}`}
+                      disabled={!canManage}
+                      onChange={(e) => handleUpdateStatus(c.id, e.target.value as Customer["status"])}
+                      className={`shrink-0 text-xs px-2.5 py-1 rounded-full font-semibold border ${
+                        STATUS_COLORS[c.status] || "bg-stone-100 text-stone-700"
+                      }`}
+                    >
+                      <option value="Active">Active</option>
+                      <option value="VIP">VIP</option>
+                      <option value="New">New</option>
+                      <option value="Inactive">Inactive</option>
+                    </select>
+                  </div>
+
+                  <div className="flex items-center justify-between text-xs text-stone-600">
+                    <span>{orderCount(c)} orders · Joined {c.joined}</span>
+                    <span className="font-bold text-sm text-[#0284C7]">
+                      ₹{(c.spent || 0).toLocaleString("en-IN")}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-2 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedCustomer(c)}
+                      className="flex-1 min-h-[38px] px-3 py-1.5 rounded-xl bg-[#0284C7] text-white text-xs font-semibold flex items-center justify-center gap-1.5"
+                    >
+                      <Eye className="w-3.5 h-3.5" /> View Profile
+                    </button>
+                    {canManage && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setDeleteError("");
+                          setDeleteTarget(c);
+                        }}
+                        disabled={deletingId === c.id}
+                        className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-red-50 text-red-600 text-xs font-semibold flex items-center justify-center gap-1.5 disabled:opacity-50"
+                      >
+                        {deletingId === c.id ? (
+                          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        ) : (
+                          <Trash2 className="w-3.5 h-3.5" />
+                        )}
+                        Delete
+                      </button>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop Table View */}
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-stone-100 bg-stone-50">
                   <th className="text-left text-xs font-semibold text-stone-500 px-4 py-3 uppercase tracking-wider">
@@ -410,7 +481,8 @@ export default function AdminCustomersPage() {
                 ))}
               </tbody>
             </table>
-          </div>
+            </div>
+          </>
         )}
 
         {/* Pagination Bar */}

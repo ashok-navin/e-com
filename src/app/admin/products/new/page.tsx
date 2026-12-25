@@ -2,7 +2,6 @@
 import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { flattenCategoryTree } from "@/lib/category-tree";
-import { ProductAiStudioPanel } from "@/components/admin/ProductAiStudioPanel";
 import { useRouter } from "next/navigation";
 import { Upload, Plus, X, ArrowLeft, Loader2, AlertCircle, Trash2, Globe, EyeOff, Lock, Star } from "lucide-react";
 import Link from "next/link";
@@ -603,17 +602,6 @@ export default function AddProductPage() {
               onChange={handleImageUpload}
             />
           </label>
-
-          {/* Integrated AI Studio directly inside Add Product */}
-          <ProductAiStudioPanel
-            productName={displayName || name}
-            categoryName={category}
-            currentImages={images}
-            onApproveImage={(url) => {
-              // Approved AI images join the end of the gallery; an original photo stays the main image
-              setImages((prev) => (prev.some((img) => img.url === url) ? prev : [...prev, { url }]));
-            }}
-          />
         </div>
 
         {/* ── Card 3: Variant / Pack Sizes & Pricing ── */}

@@ -2,7 +2,6 @@
 import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { flattenCategoryTree } from "@/lib/category-tree";
-import { ProductAiStudioPanel } from "@/components/admin/ProductAiStudioPanel";
 import { useParams } from "next/navigation";
 import { Upload, Plus, X, ArrowLeft, Loader2, AlertCircle, Trash2, Globe, EyeOff, Lock, Star, Archive } from "lucide-react";
 import Link from "next/link";
@@ -453,12 +452,6 @@ export default function EditProductPage() {
               </p>
             </div>
           </div>
-          <a
-            href="#ai-studio"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0F2942] hover:bg-[#0284C7] text-[#E8D399] hover:text-white text-xs font-bold transition-colors"
-          >
-            <span>AI image studio ↓</span>
-          </a>
         </div>
 
         {status === "Archived" && (
@@ -730,18 +723,6 @@ export default function EditProductPage() {
               onChange={handleImageUpload}
             />
           </label>
-
-          {/* Integrated AI Studio directly inside Edit Product */}
-          <ProductAiStudioPanel
-            productId={productId}
-            productName={displayName || name}
-            categoryName={category}
-            currentImages={images}
-            onApproveImage={(url) => {
-              // Approved AI images join the end of the gallery; an original photo stays the main image
-              setImages((prev) => (prev.some((img) => img.url === url) ? prev : [...prev, { url }]));
-            }}
-          />
         </div>
 
         {/* ── Card 3: Variant / Pack Sizes & Pricing ── */}

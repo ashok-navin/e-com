@@ -657,8 +657,51 @@ export default function AdminOrdersPage() {
             </p>
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+          <>
+            {/* Mobile Card View */}
+            <div className="md:hidden divide-y divide-stone-100">
+              {pageRows.map((o) => {
+                const itemCount = o.items?.reduce((n, it) => n + (it.quantity || 0), 0) ?? 0;
+                return (
+                  <div key={o.id} className={`p-4 space-y-3 ${o.archivedAt ? "opacity-75" : ""}`}>
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <p className="font-mono font-bold text-sm text-[#0284C7]">{o.id}</p>
+                        <p className="text-xs text-stone-500 mt-0.5">{o.date}</p>
+                      </div>
+                      <OrderStatusPill status={o.status} />
+                    </div>
+                    <div className="flex items-center justify-between gap-2 text-xs">
+                      <div className="min-w-0">
+                        <p className="font-semibold text-[#0F2942] truncate">{o.customer?.fullName}</p>
+                        <p className="text-[#736C66] truncate">{o.customer?.phone || o.customer?.email}</p>
+                      </div>
+                      <div className="text-right shrink-0">
+                        <p className="font-bold text-sm text-[#0F2942] tabular-nums">{inr(o.totalAmount)}</p>
+                        <p className="text-stone-500">{itemCount} item{itemCount === 1 ? "" : "s"}</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between gap-2 pt-1">
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs text-stone-600">{o.paymentMethod}</span>
+                        <PaymentStatusPill status={o.paymentStatus} />
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => openOrder(o)}
+                        className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[#0284C7] text-white text-xs font-semibold shadow-2xs"
+                      >
+                        Manage Order
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Desktop Table View */}
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-sm">
               <caption className="sr-only">Orders</caption>
               <thead>
                 <tr className="border-b border-stone-100 bg-stone-50 text-left text-[11px] uppercase tracking-wider text-stone-500">
@@ -707,7 +750,8 @@ export default function AdminOrdersPage() {
                 ))}
               </tbody>
             </table>
-          </div>
+            </div>
+          </>
         )}
 
         {filtered.length > 0 && (

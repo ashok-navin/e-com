@@ -345,8 +345,107 @@ export default function AdminCategoriesPage() {
             <p className="font-semibold text-[#0F2942]">No categories found</p>
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+          <>
+            {/* Mobile Card View */}
+            <div className="md:hidden divide-y divide-[#E8F4FD]">
+              {rows.map((c) => {
+                const status = c.status || "Published";
+                const parent = c.parentId ? categories.find((p) => p.id === c.parentId) : null;
+                return (
+                  <div key={c.id} className={`p-4 space-y-3 ${c.depth === 1 ? "bg-[#FDFCF8]" : ""}`}>
+                    <div className="flex items-start gap-3">
+                      {c.image?.startsWith("atelier:") ? (
+                        <div className="w-12 h-12 rounded-xl bg-[#0F2942] border border-[#38BDF8]/40 flex items-center justify-center text-[#E8D399] shrink-0">
+                          <FolderTree className="w-5 h-5" />
+                        </div>
+                      ) : (
+                        <img
+                          src={c.image || "/images/buddy/prod-bouquet.png"}
+                          alt={c.name}
+                          className="w-12 h-12 rounded-xl object-cover border border-[#CFE7FA] shrink-0"
+                        />
+                      )}
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-start justify-between gap-2">
+                          <p className="font-bold text-sm text-[#0F2942] truncate">{c.name}</p>
+                          <button
+                            type="button"
+                            onClick={() => handleToggleStatus(c)}
+                            className={`shrink-0 text-[11px] px-2.5 py-0.5 rounded-full font-semibold ${
+                              status === "Published"
+                                ? "bg-emerald-100 text-emerald-800 border border-emerald-200"
+                                : "bg-amber-100 text-amber-800 border border-amber-200"
+                            }`}
+                          >
+                            {status}
+                          </button>
+                        </div>
+                        <p className="text-[11px] font-mono text-[#66584E]">/{c.slug}</p>
+                        <div className="flex items-center gap-2 mt-1 text-xs text-[#66584E]">
+                          <span>{parent ? `Sub of ${parent.name}` : "Main category"}</span>
+                          <span>·</span>
+                          <span className="font-semibold text-[#0F2942]">{c.itemCount || 0} products</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-5 gap-1.5 pt-1">
+                      <button
+                        type="button"
+                        onClick={() => handleMoveOrder(c, -1)}
+                        disabled={siblingsOf(c)[0]?.id === c.id}
+                        className="min-h-[38px] rounded-xl bg-[#F4FAFF] border border-[#CFE7FA] text-[#0F2942] flex items-center justify-center disabled:opacity-30"
+                        title="Move Up"
+                      >
+                        <ArrowUp className="w-4 h-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleMoveOrder(c, 1)}
+                        disabled={siblingsOf(c).at(-1)?.id === c.id}
+                        className="min-h-[38px] rounded-xl bg-[#F4FAFF] border border-[#CFE7FA] text-[#0F2942] flex items-center justify-center disabled:opacity-30"
+                        title="Move Down"
+                      >
+                        <ArrowDown className="w-4 h-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setPreviewCategory(c)}
+                        className="min-h-[38px] rounded-xl bg-[#E0F2FE] text-[#0F2942] text-xs font-semibold flex items-center justify-center gap-1"
+                        title="Preview"
+                      >
+                        <Eye className="w-4 h-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleOpenEdit(c)}
+                        className="min-h-[38px] rounded-xl bg-[#0284C7] text-white text-xs font-semibold flex items-center justify-center gap-1"
+                        title="Edit"
+                      >
+                        <Edit2 className="w-4 h-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setDeleteTarget({ id: c.id, name: c.name })}
+                        disabled={deletingId === c.id}
+                        className="min-h-[38px] rounded-xl bg-red-50 text-red-600 text-xs font-semibold flex items-center justify-center gap-1 disabled:opacity-50"
+                        title="Delete"
+                      >
+                        {deletingId === c.id ? (
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                        ) : (
+                          <Trash2 className="w-4 h-4" />
+                        )}
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Desktop Table View */}
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-[#E8F4FD] bg-[#F4FAFF] text-xs text-[#66584E] uppercase">
                   <th className="text-left px-4 py-3">Order</th>
@@ -467,7 +566,8 @@ export default function AdminCategoriesPage() {
                 })}
               </tbody>
             </table>
-          </div>
+            </div>
+          </>
         )}
       </div>
 

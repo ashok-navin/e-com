@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Leaf, Sparkles, ShieldCheck, Globe, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { ArrowRight, Leaf, Sparkles, ShieldCheck, Globe, ChevronLeft, ChevronRight } from "lucide-react";
 import { useT } from "@/lib/i18n/client";
 import { useCarouselAutoplay } from "@/hooks/useCarouselAutoplay";
 
@@ -99,19 +99,6 @@ function SlideControls({
           </button>
         );
       })}
-      {/* Rendered only after hydration and never under reduced motion (autoplay does not run then). */}
-      {autoplayAllowed ? (
-        <button
-          type="button"
-          onClick={onTogglePaused}
-          aria-label={userPaused ? t("home.slidePlay") : t("home.slidePause")}
-          className="w-11 h-11 ml-1 rounded-full flex items-center justify-center cursor-pointer border bg-white border-[#CFE7FA] text-[#0F2942] hover:border-[#38BDF8] transition-colors duration-fast"
-        >
-          {userPaused ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
-        </button>
-      ) : (
-        <span aria-hidden="true" className="w-11 h-11 ml-1" />
-      )}
     </div>
   );
 }

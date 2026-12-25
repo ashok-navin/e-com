@@ -415,8 +415,133 @@ export default function AdminProductsPage() {
             </Link>
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+          <>
+            {/* Mobile Card View */}
+            <div className="md:hidden divide-y divide-stone-100">
+              {paginatedProducts.map((p) => {
+                const status = p.status || (p.inStock ? "Published" : "Unpublished");
+                const displayMrp = p.mrp || p.originalPrice || p.price;
+                return (
+                  <div key={p.id} className="p-4 space-y-3">
+                    <div className="flex items-start gap-3">
+                      <img
+                        src={p.image || "/images/buddy/prod-bouquet.png"}
+                        alt={p.displayName || p.name}
+                        onClick={() => handleOpenPreview(p)}
+                        className="w-14 h-14 rounded-xl object-contain border border-stone-200 bg-white p-0.5 shrink-0 cursor-pointer"
+                      />
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-start justify-between gap-2">
+                          <h3 className="font-bold text-sm text-[#0F2942] leading-snug">
+                            {p.displayName || p.name}
+                          </h3>
+                          <span
+                            className={`shrink-0 text-[11px] px-2 py-0.5 rounded-full font-semibold ${
+                              STATUS_COLORS[status] || "bg-stone-100 text-stone-600"
+                            }`}
+                          >
+                            {status}
+                          </span>
+                        </div>
+                        <p className="text-xs text-stone-500 mt-0.5">
+                          {p.category}{p.weight ? ` · ${p.weight}` : ""}
+                        </p>
+                        <div className="flex items-center gap-3 mt-1.5 text-xs">
+                          <span className="font-bold text-[#0284C7] text-sm">₹{p.price}</span>
+                          {displayMrp > p.price && (
+                            <span className="text-stone-400 line-through">₹{displayMrp}</span>
+                          )}
+                          <span
+                            className={`font-semibold ${
+                              (p.stock !== undefined ? p.stock === 0 : !p.inStock) ? "text-red-500" : "text-stone-700"
+                            }`}
+                          >
+                            Stock: {p.stock !== undefined ? p.stock : p.inStock ? "In Stock" : "Out"}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-2 pt-1">
+                      <Link
+                        href={`/admin/products/edit/${p.id}`}
+                        className="min-h-[38px] px-2.5 py-1.5 rounded-xl bg-[#0284C7] text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-2xs"
+                      >
+                        <Edit2 className="w-3.5 h-3.5" /> Edit
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => handleOpenPreview(p)}
+                        className="min-h-[38px] px-2.5 py-1.5 rounded-xl bg-[#E0F2FE] text-[#0F2942] text-xs font-semibold flex items-center justify-center gap-1.5"
+                      >
+                        <Eye className="w-3.5 h-3.5" /> Preview
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleToggleFeatured(p)}
+                        disabled={togglingFeaturedId === p.id}
+                        className={`min-h-[38px] px-2.5 py-1.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 border ${
+                          p.isFeatured
+                            ? "bg-amber-50 border-amber-300 text-amber-800"
+                            : "bg-white border-stone-200 text-stone-700"
+                        }`}
+                      >
+                        {togglingFeaturedId === p.id ? (
+                          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        ) : (
+                          <Star className={`w-3.5 h-3.5 ${p.isFeatured ? "fill-amber-400 text-amber-500" : ""}`} />
+                        )}
+                        {p.isFeatured ? "Featured" : "Feature"}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleDuplicate(p)}
+                        disabled={busyId === p.id}
+                        className="min-h-[38px] px-2.5 py-1.5 rounded-xl bg-stone-100 text-stone-700 text-xs font-semibold flex items-center justify-center gap-1.5 disabled:opacity-50"
+                      >
+                        <Copy className="w-3.5 h-3.5" /> Copy
+                      </button>
+                      {p.status === "Archived" ? (
+                        <button
+                          type="button"
+                          onClick={() => handleArchive(p, false)}
+                          disabled={busyId === p.id}
+                          className="min-h-[38px] px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 text-xs font-semibold flex items-center justify-center gap-1.5 disabled:opacity-50"
+                        >
+                          <ArchiveRestore className="w-3.5 h-3.5" /> Restore
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setPendingAction({ type: "archive", product: p })}
+                          disabled={busyId === p.id}
+                          className="min-h-[38px] px-2.5 py-1.5 rounded-xl bg-stone-100 text-stone-700 text-xs font-semibold flex items-center justify-center gap-1.5 disabled:opacity-50"
+                        >
+                          <Archive className="w-3.5 h-3.5" /> Archive
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => setPendingAction({ type: "delete", product: p })}
+                        disabled={deletingId === p.id}
+                        className="min-h-[38px] px-2.5 py-1.5 rounded-xl bg-red-50 text-red-600 text-xs font-semibold flex items-center justify-center gap-1.5 disabled:opacity-50"
+                      >
+                        {deletingId === p.id ? (
+                          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        ) : (
+                          <Trash2 className="w-3.5 h-3.5" />
+                        )}
+                        Delete
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Desktop Table View */}
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-stone-100 bg-stone-50">
                   <th className="text-left text-xs font-semibold text-stone-500 px-4 py-3 uppercase tracking-wider">
@@ -625,7 +750,8 @@ export default function AdminProductsPage() {
                 })}
               </tbody>
             </table>
-          </div>
+            </div>
+          </>
         )}
 
         {/* ── PAGINATION BAR ── */}

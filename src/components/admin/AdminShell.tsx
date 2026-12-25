@@ -36,7 +36,7 @@ const NAV = [
   { label: "Orders", icon: ShoppingCart, href: "/admin/orders" },
   { label: "Customers", icon: Users, href: "/admin/customers" },
   { label: "Categories", icon: Tag, href: "/admin/categories" },
-  { label: "Products & AI Studio", icon: Package, href: "/admin/products" },
+  { label: "Products", icon: Package, href: "/admin/products" },
   { label: "Inventory", icon: Boxes, href: "/admin/inventory" },
   { label: "Coupons", icon: Ticket, href: "/admin/coupons" },
   { label: "Signature Spotlight", icon: Sparkles, href: "/admin/spotlight" },
